@@ -1,0 +1,582 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Parisienne&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 20px 12px;
+    font-family: 'Cormorant Garamond', serif;
+    background:
+        radial-gradient(circle at top, #fff2e8, transparent 55%),
+        linear-gradient(135deg, #eec3ce, #f8e5df, #e8c1cd);
+    color: #65404b;
+    overflow-x: hidden;
+}
+
+/* LLUVIA DE CORAZONES */
+
+#corazones {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.corazon-lluvia,
+.globo-corazon {
+    position: absolute;
+    pointer-events: none;
+}
+
+.corazon-lluvia {
+    top: -50px;
+    animation: lluvia linear forwards;
+}
+
+.globo-corazon {
+    bottom: -100px;
+    animation: subirGlobo linear forwards;
+    filter: drop-shadow(0 5px 5px rgba(150, 65, 90, 0.2));
+}
+
+.globo-corazon::after {
+    content: "";
+    position: absolute;
+    height: 45px;
+    width: 1px;
+    background: #d6a5a2;
+    left: 50%;
+    top: 85%;
+}
+
+/* INTRODUCCIÓN Y SOBRE */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle, #fff5eb, transparent 70%),
+        linear-gradient(140deg, #f3d5d0, #e9becb, #f8e6da);
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.intro.ocultar {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.sobre-contenedor {
+    width: 100%;
+    text-align: center;
+}
+
+.texto-intro {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #914957;
+    margin-bottom: 45px;
+}
+
+.sobre {
+    position: relative;
+    width: min(340px, 86vw);
+    height: 230px;
+    margin: auto;
+    perspective: 1200px;
+    filter: drop-shadow(0 18px 20px rgba(110, 55, 65, 0.23));
+}
+
+/* PAPEL QUE SALE DEL SOBRE */
+
+.carta-preview {
+    position: absolute;
+    left: 8%;
+    top: 8%;
+    width: 84%;
+    height: 85%;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 27px,
+            rgba(166, 130, 99, 0.08) 28px
+        ),
+        linear-gradient(135deg, #fff9e9, #f2e2c6);
+
+    border: 1px solid #cbb58f;
+    box-shadow: inset 0 0 20px rgba(155, 112, 75, 0.12);
+    transition: transform 1.3s ease;
+}
+
+.ornamento {
+    font-size: 34px;
+    color: #a16b56;
+}
+
+.preview-titulo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 43px;
+    color: #8a4a50;
+}
+
+.preview-subtitulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #99735c;
+}
+
+.preview-flor {
+    color: #b17a76;
+    font-size: 21px;
+}
+
+/* CUERPO DEL SOBRE */
+
+.sobre-base {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(145deg, #d5a88f, #edcfaf);
+    border: 1px solid #ae876c;
+    border-radius: 5px;
+}
+
+.sobre-base::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(255, 242, 214, 0.8);
+}
+
+/* PARTE DELANTERA */
+
+.sobre-frente {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+
+    background: linear-gradient(140deg, #e4bba5, #c98d85, #e8c5a8);
+
+    clip-path: polygon(
+        0 0,
+        50% 56%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    border-radius: 5px;
+}
+
+/* SOLAPA DEL SOBRE */
+
+.solapa {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+
+    background: linear-gradient(145deg, #f0d0b4, #cb8c87);
+
+    clip-path: polygon(0 0, 100% 0, 50% 70%);
+
+    transform-origin: top;
+    transition: transform 1s ease;
+}
+
+/* SELLO ANTIGUO DE CERA */
+
+.sello {
+    position: absolute;
+    top: 53%;
+    left: 50%;
+    z-index: 7;
+
+    width: 75px;
+    height: 75px;
+
+    transform: translate(-50%, -50%);
+
+    border: 3px solid #d6ad70;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle at 35% 30%, #c77b75, #873c49 70%, #652c3a);
+
+    color: #f8dfae;
+    font-size: 37px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 12px rgba(90, 35, 43, 0.35),
+        inset 0 0 0 3px rgba(255, 224, 177, 0.35),
+        inset 0 0 12px rgba(60, 15, 25, 0.35);
+
+    animation: latido 1.5s infinite;
+    transition: opacity 0.5s, transform 0.6s;
+}
+
+.sello::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed rgba(255, 224, 177, 0.8);
+    border-radius: 50%;
+}
+
+.sello span {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 3px #54202a;
+}
+
+/* APERTURA */
+
+.sobre.abierto .solapa {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.sobre.abierto .carta-preview {
+    transform: translateY(-125px) scale(1.04);
+}
+
+.sobre.abierto .sello {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+    pointer-events: none;
+}
+
+.instruccion {
+    margin-top: 43px;
+    font-family: 'Parisienne', cursive;
+    font-size: 25px;
+    color: #8f4a59;
+}
+
+/* CARTA PRINCIPAL */
+
+.tarjeta {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 790px;
+    margin: 20px auto;
+    padding: 40px 33px;
+    text-align: center;
+
+    background:
+        radial-gradient(ellipse at center, #fffdf4, transparent 90%),
+        #f9efd9;
+
+    border: 2px solid #c7a77e;
+    outline: 1px solid #e2cba7;
+    outline-offset: -9px;
+
+    box-shadow: 0 18px 50px rgba(100, 53, 60, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(35px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        visibility 1s ease;
+}
+
+.tarjeta.mostrar {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.decoracion {
+    font-size: 48px;
+    color: #a35464;
+    animation: latido 1.5s infinite;
+}
+
+.etiqueta {
+    margin-top: 12px;
+    color: #9a5961;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 8vw, 68px);
+    color: #954d5b;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.fecha {
+    font-family: 'Parisienne', cursive;
+    font-size: 27px;
+    color: #9c625c;
+    margin-top: 12px;
+}
+
+/* TEXTO DE LA CARTA */
+
+.carta {
+    position: relative;
+    padding: 30px 24px;
+
+    text-align: justify;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 32px,
+            rgba(165, 129, 93, 0.07) 33px
+        ),
+        #fff9eb;
+
+    border: 1px solid #ddc9a7;
+    box-shadow: inset 0 0 22px rgba(155, 112, 75, 0.07);
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.8;
+    color: #624b40;
+}
+
+.carta::before,
+.carta::after {
+    display: block;
+    text-align: center;
+    color: #a77b60;
+    font-size: 26px;
+}
+
+.carta::before {
+    content: "❦";
+    margin-bottom: 20px;
+}
+
+.carta::after {
+    content: "❦";
+    margin-top: 18px;
+}
+
+.carta p {
+    margin-bottom: 23px;
+    text-indent: 18px;
+}
+
+.carta p:first-of-type::first-letter {
+    float: left;
+    font-family: 'Great Vibes', cursive;
+    font-size: 57px;
+    line-height: 0.9;
+    color: #98515b;
+    padding-right: 7px;
+}
+
+.despedida {
+    font-family: 'Great Vibes', cursive;
+    font-size: 39px;
+    color: #98515b;
+    margin-top: 28px;
+}
+
+.separador {
+    color: #ae806b;
+    letter-spacing: 10px;
+    margin: 25px 0;
+}
+
+h2 {
+    font-family: 'Great Vibes', cursive;
+    color: #954d5b;
+    font-size: 45px;
+    font-weight: normal;
+    margin: 25px 0 10px;
+}
+
+.pregunta-extra {
+    font-family: 'Parisienne', cursive;
+    font-size: 24px;
+    color: #95656a;
+    margin-bottom: 30px;
+}
+
+/* BOTONES */
+
+.acciones {
+    min-height: 110px;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.boton {
+    border: 0;
+    padding: 15px 35px;
+    min-width: 125px;
+    border-radius: 40px;
+
+    color: white;
+    font-size: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700;
+
+    cursor: pointer;
+    box-shadow: 0 7px 18px rgba(130, 60, 80, 0.22);
+
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+.boton-si {
+    z-index: 3;
+    background: linear-gradient(135deg, #bc617c, #8c364f);
+    transform: scale(1);
+}
+
+.boton-no {
+    z-index: 4;
+    background: linear-gradient(135deg, #a89a91, #77665e);
+    transform-origin: center;
+}
+
+.respuesta {
+    margin: 35px auto 10px;
+    padding: 25px;
+    max-width: 550px;
+    border: 1px solid #d5b88e;
+    background: #fff5e4;
+    color: #914957;
+    font-family: 'Great Vibes', cursive;
+    font-size: 39px;
+    line-height: 1.5;
+    animation: aparecer 1s ease;
+}
+
+footer {
+    margin-top: 40px;
+    color: #986b69;
+    font-family: 'Parisienne', cursive;
+    font-size: 21px;
+}
+
+/* ANIMACIONES */
+
+@keyframes latido {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.12);
+    }
+}
+
+/* Latido del corazón principal */
+.decoracion {
+    animation: latidoSimple 1.5s infinite;
+}
+
+@keyframes latidoSimple {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes lluvia {
+    0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.9; }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes subirGlobo {
+    0% {
+        transform: translateY(0) rotate(-8deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.95; }
+    100% {
+        transform: translateY(-120vh) rotate(12deg);
+        opacity: 0;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .tarjeta {
+        padding: 28px 19px;
+    }
+
+    .texto-intro {
+        font-size: 39px;
+    }
+
+    .carta {
+        font-size: 19px;
+        line-height: 1.7;
+        padding: 25px 17px;
+    }
+
+    .despedida {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 37px;
+    }
+
+    .sobre {
+        transform: scale(0.9);
+    }
+}
